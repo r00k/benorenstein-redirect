@@ -3,7 +3,28 @@
 <head>
   <meta charset="utf-8">
   <title>benorenstein.com has moved to ben.net</title>
-  <script>location.replace('https://ben.net' + location.pathname + location.search + location.hash);</script>
+  <script>
+    // Blog posts republished on ben.net; other old posts go to their archive.org copy.
+    var republished = [
+      "on-the-fundamentals-of-programming", "proper-practice", "how-to-sell-a-hundred-screencasts",
+      "how-to-teach-programmers", "dont-get-blocked", "depend-upon-abstractions",
+      "how-to-improve-as-a-programmer", "code-commenting-guidelines-for-beginners-and-beyond",
+      "40-minute-conference-talk-slots-unnecessarily-challenging", "your-first-vimrc-should-be-nearly-empty",
+      "surviving-your-first-week-in-vim", "a-querulous-query", "compared-to-what",
+      "how-to-prepare-for-a-call-with-a-vip"
+    ];
+    var path = location.pathname;
+    var post = path.match(/^\/blog\/([^\/]+)\/?$/);
+    if (/^\/blog\/?$/.test(path)) {
+      location.replace("https://ben.net/everything/#writing");
+    } else if (post && republished.indexOf(post[1]) === -1) {
+      location.replace("https://web.archive.org/web/2018/http://www.benorenstein.com" + path);
+    } else if (post) {
+      location.replace("https://ben.net/blog/" + post[1] + "/");
+    } else {
+      location.replace("https://ben.net" + path + location.search + location.hash);
+    }
+  </script>
   <meta http-equiv="refresh" content="0; url=https://ben.net/">
   <link rel="canonical" href="https://ben.net/">
 </head>
