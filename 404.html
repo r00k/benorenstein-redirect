@@ -8,13 +8,16 @@
     var republished = [
       "on-the-fundamentals-of-programming", "proper-practice", "how-to-sell-a-hundred-screencasts",
       "how-to-teach-programmers", "dont-get-blocked", "depend-upon-abstractions",
-      "how-to-improve-as-a-programmer", "code-commenting-guidelines-for-beginners-and-beyond",
+      "how-id-improve-the-cfp-process", "simple-rules-for-new-programmers",
       "40-minute-conference-talk-slots-unnecessarily-challenging", "your-first-vimrc-should-be-nearly-empty",
       "surviving-your-first-week-in-vim", "a-querulous-query", "compared-to-what",
-      "how-to-prepare-for-a-call-with-a-vip"
+      "hacking-into-the-railsconf-speakers-lounge"
     ];
+    // Old addresses for posts that now live under a different slug.
+    var renamed = { "simple-rules-for-new-ruby-programmers": "simple-rules-for-new-programmers" };
     var path = location.pathname;
     var post = path.match(/^\/blog\/([^\/]+)\/?$/);
+    if (post && renamed[post[1]]) post[1] = renamed[post[1]];
     if (/^\/blog\/?$/.test(path)) {
       location.replace("https://ben.net/everything/#writing");
     } else if (post && republished.indexOf(post[1]) === -1) {
